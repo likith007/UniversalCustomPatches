@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/likith007/UniversalCustomPatches/compare/v1.0.1...v1.0.2) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* **bizom:** repair automatic time zone and mock location bypass ([3013dfb](https://github.com/likith007/UniversalCustomPatches/commit/3013dfb65a1c97f66f348b2f8113cce46ef43aad))
+
 ## [1.0.1](https://github.com/likith007/UniversalCustomPatches/compare/v1.0.0...v1.0.1) (2026-12-02)
 
 ### 🐛 Bug Fixes
