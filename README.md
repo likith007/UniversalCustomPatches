@@ -33,9 +33,12 @@ This app-specific patch simply enables the universal device-check patches for Bi
 ## Patch list
 
 <!-- PATCHES_START -->
+> **[v1.0.0](https://github.com/likith007/UniversalCustomPatches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**5 patches** across **1 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-#### The generated patch list appears here after the first release.
-
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Bizom Next**](PATCHES.md#bizom-next-cobizomapps) | 1 | `3.0.47.010` | [`co.bizom.apps`](https://play.google.com/store/apps/details?id=co.bizom.apps) |
+| 2 | [**Universal**](PATCHES.md#universal) | 4 | — | — |
 <!-- PATCHES_END -->
 
 ## Build locally
