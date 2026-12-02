@@ -1,5 +1,6 @@
 package app.likith007.patches.universal
 
+import app.likith007.patches.shared.hideMockLocationChecks
 import app.morphe.patcher.patch.patch
 
 private const val UNIVERSAL_CATEGORY = "Universal"

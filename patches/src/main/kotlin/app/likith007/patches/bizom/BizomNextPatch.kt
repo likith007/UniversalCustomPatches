@@ -4,13 +4,16 @@ import app.likith007.patches.shared.COMPATIBILITY_BIZOM_NEXT
 import app.likith007.patches.shared.SETTINGS_CLASSES
 import app.likith007.patches.shared.constStringValue
 import app.likith007.patches.shared.constantInstruction
-import app.likith007.patches.shared.isMockLocationCall
+import app.likith007.patches.shared.hideMockLocationChecks
 import app.likith007.patches.shared.methodReference
 import app.likith007.patches.shared.resultRegister
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction30t
 
 /**
  * Verified against Bizom Next 3.0.47.010 (versionCode 1100).
@@ -30,7 +33,7 @@ val bizomNextBypassPatch = patch(
     execute {
         bypassDeveloperSettings()
         bypassAutomaticTimeZone()
-        bypassMockLocation()
+        hideMockLocationChecks()
     }
 }
 
@@ -78,35 +81,13 @@ private fun bypassAutomaticTimeZone() {
         instructions[index].opcode == Opcode.IF_EQZ
     } ?: error("IF_EQZ not found after auto_time_zone IF_NEZ")
 
-    val target = instructions[ifEqzIndex].toString().substringAfterLast(",").trim()
-    check(target.startsWith(":")) { "Unexpected IF_EQZ target: $target" }
+    val target = (instructions[ifEqzIndex] as? BuilderOffsetInstruction)?.target
+        ?: error("IF_EQZ does not have a label target")
 
-    method.addInstructions(ifNezIndex, "goto $target")
-}
-
-private fun bypassMockLocation() {
-    listOf(MockLocationJ0dFingerprint, MockLocationMbrFingerprint).forEach { fingerprint ->
-        val method = fingerprint.method
-        val instructions = method.instructions
-
-        val invokeIndexes = instructions.indices.filter { index ->
-            instructions[index].isMockLocationCall()
-        }
-        check(invokeIndexes.isNotEmpty()) {
-            "Location mock check not found in ${method.definingClass}->${method.name}"
-        }
-
-        // Patch from the end so earlier instruction indexes stay valid.
-        invokeIndexes.asReversed().forEach { invokeIndex ->
-            val resultIndex = (invokeIndex + 1 until instructions.size).firstOrNull { index ->
-                instructions[index].opcode == Opcode.MOVE_RESULT
-            } ?: error(
-                "MOVE_RESULT not found after mock location check in " +
-                    "${method.definingClass}->${method.name}",
-            )
-
-            val register = instructions[resultIndex].resultRegister()
-            method.addInstructions(resultIndex + 1, constantInstruction(register, 0))
-        }
-    }
+    // Replace the check instead of inserting before it. Inserting would keep the
+    // original IF_NEZ and only skip the block on one branch.
+    method.replaceInstruction(
+        ifNezIndex,
+        BuilderInstruction30t(Opcode.GOTO_32, target),
+    )
 }
