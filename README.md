@@ -28,7 +28,8 @@ These patches are unselected by default. Enable the ones you need for the app yo
 |---|---|---|
 | Bizom Next 3.0.47.010 | `co.bizom.apps` | **Bizom Next: bypass device checks** |
 
-This app-specific patch simply enables the universal device-check patches for Bizom Next.
+This app-specific patch keeps the bypass that was verified on Bizom Next 3.0.47.010. It is
+separate from the universal patches, which work on a best-effort basis for any app.
 
 ## Patch list
 
@@ -73,8 +74,8 @@ Import that `.mpp` into Morphe Desktop or Morphe Manager.
 
 - Targets are found through stable Android APIs and setting names, not obfuscated class names.
 - Universal patches do nothing when an app does not contain the targeted check.
-- Keep changes on the `dev` branch and use semantic commit messages. The release workflow creates
-  the patch bundle and updates the generated patch list.
+- Keep changes on the `main` branch and use semantic commit messages. The release workflow
+  creates the patch bundle and updates the generated patch list.
 
 ## License
 
