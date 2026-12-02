@@ -5,6 +5,10 @@ import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 
 object Constants {
+    /**
+     * Bizom Next (co.bizom.apps). Targets verified on 3.0.47.010.
+     * Use Android strings/APIs in fingerprints to survive R8/proguard renames.
+     */
     val COMPATIBILITY_BIZOM_NEXT = Compatibility(
         name = "Bizom Next",
         packageName = "co.bizom.apps",
