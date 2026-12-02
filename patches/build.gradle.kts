@@ -14,9 +14,9 @@ group = "app.likith007"
 
 patches {
     about {
-        name = "Likith007 Universal Patches"
-        description = "Custom Morphe patches for Bizom and other apps"
-        source = "git@github.com:likith007/UniversalCustomPatches.git"
+        name = "Universal Custom Patches"
+        description = "Universal patches for Android apps, plus a convenience patch for Bizom Next."
+        source = "https://github.com/likith007/UniversalCustomPatches"
         author = "likith007"
         contact = "https://github.com/likith007"
         website = "https://github.com/likith007/UniversalCustomPatches"

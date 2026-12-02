@@ -1,28 +1,78 @@
+<p align="center">
+  <img src=".github/assets/universal-icon.svg" width="128" alt="Universal Custom Patches icon">
+</p>
+
 # Universal Custom Patches
 
-Morphe-compatible patch bundle for custom app patches. This repo is based on the Morphe patches template and publishes `.mpp` patch bundles.
+A universal patch source for [Morphe](https://morphe.software). The same patches can be
+applied to many Android apps, with no package restriction.
 
-## Included patches
+<a href="https://morphe.software/add-source?github=likith007/UniversalCustomPatches&name=Universal%20Custom%20Patches">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+</a>
 
-### Bizom Next (`co.bizom.apps`)
-- **Bypass developer, auto-time and mock location checks**
-  - Matches stable Android strings/APIs: `development_settings_enabled`, `auto_time_zone`, `Settings$Global.getInt`, `Location.isFromMockProvider`.
-  - Avoids hardcoding obfuscated class/register names where possible.
-  - Targets verified in Bizom Next 3.0.47.010:
-    - `er9.invokeSuspend` dev settings + auto time/zone logic
-    - `j0d.c(Location)` mock location
-    - `mbr.d(Object)` mock location (extra app-owned check found)
+## Universal patches
 
-## Build
+| Patch | What it does |
+|---|---|
+| **Bypass developer options check** | Makes apps read `development_settings_enabled` as disabled. |
+| **Bypass automatic time and time zone check** | Makes apps read `auto_time` and `auto_time_zone` as enabled. |
+| **Hide mock location** | Makes app-owned `Location.isFromMockProvider()` and `Location.isMock()` checks report a real location. |
+| **Bypass device checks** | Applies all three patches above in one step. |
 
-Requires JDK 21 and Gradle access to Morphe plugin dependencies (GitHub Packages credentials may be needed for `app.morphe.patches` plugin).
+These patches are unselected by default. Enable the ones you need for the app you are patching.
+
+## Bizom Next convenience patch
+
+| App | Package | Patch |
+|---|---|---|
+| Bizom Next 3.0.47.010 | `co.bizom.apps` | **Bizom Next: bypass device checks** |
+
+This app-specific patch simply enables the universal device-check patches for Bizom Next.
+
+## Patch list
+
+<!-- PATCHES_START -->
+
+#### The generated patch list appears here after the first release.
+
+<!-- PATCHES_END -->
+
+## Build locally
+
+Requirements:
+
+- JDK 21
+- A GitHub token with access to the Morphe Gradle plugin and patcher packages
+
+Create `gradle.properties` in the project root if you need to provide credentials directly:
+
+```properties
+gpr.user=your-github-username
+gpr.key=your-github-token
+```
+
+Then build the patch bundle:
 
 ```bash
 ./gradlew :patches:buildAndroid
 ```
 
-Output: `patches/build/libs/patches-*.mpp`
+The bundle is written to:
 
-## Notes
+```text
+patches/build/libs/patches-*.mpp
+```
 
-R8/ProGuard renames classes and registers between updates. Patches use Android framework strings/methods as anchors. If Bizom changes logic, inspect new smali around those anchors and update fingerprints/patch logic.
+Import that `.mpp` into Morphe Desktop or Morphe Manager.
+
+## Development notes
+
+- Targets are found through stable Android APIs and setting names, not obfuscated class names.
+- Universal patches do nothing when an app does not contain the targeted check.
+- Keep changes on the `dev` branch and use semantic commit messages. The release workflow creates
+  the patch bundle and updates the generated patch list.
+
+## License
+
+Universal Custom Patches are licensed under the [GNU General Public License v3.0](LICENSE).
